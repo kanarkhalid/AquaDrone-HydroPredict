@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HydroPredict - AI-Powered Water Liberation Prediction System for Smart Dam Management">
+    <title>HydroPredict — AI Water Liberation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="landing-page">
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="water-wave water-wave-1"></div>
+        <div class="water-wave water-wave-2"></div>
+        <div class="water-wave water-wave-3"></div>
+        <div class="flow-particles" id="flowParticles"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" stroke="url(#hGrad)" stroke-width="2.5"/>
+                        <path d="M16 6 C16 6 8 14 8 20 C8 24.4 11.6 28 16 28 C20.4 28 24 24.4 24 20 C24 14 16 6 16 6Z" fill="url(#hGrad)" opacity="0.3" stroke="url(#hGrad)" stroke-width="1.5"/>
+                        <defs>
+                            <linearGradient id="hGrad" x1="0" y1="0" x2="32" y2="32">
+                                <stop offset="0%" stop-color="#00b4d8"/>
+                                <stop offset="100%" stop-color="#7c3aed"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="brand-text">HydroPredict</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#model" class="nav-link">AI Model</a>
+                <a href="/login" class="nav-btn">Admin Panel</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                AI-Powered Water Management
+            </div>
+            <h1 class="hero-title">
+                Smart Water<br>
+                <span class="gradient-text">Liberation Prediction</span><br>
+                with Machine Learning
+            </h1>
+            <p class="hero-subtitle">
+                XGBoost-powered predictive model that analyzes dam conditions, climate data, and hydrological metrics 
+                to determine the optimal quantity of water to release — enabling smarter, data-driven decisions.
+            </p>
+            <div class="hero-actions">
+                <a href="/login" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" y1="12" x2="3" y2="12"/>
+                    </svg>
+                    Access Dashboard
+                </a>
+                <a href="#how-it-works" class="btn btn-ghost">
+                    See How It Works
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="9">0</span>
+                    <span class="stat-label">Input Features</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="6">0</span>
+                    <span class="stat-label">Dam Stations</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="95">0</span>
+                    <span class="stat-label">% R² Score</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="1">0</span>
+                    <span class="stat-label">Prediction Output</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="neural-preview">
+                <div class="nn-layer nn-input">
+                    <div class="nn-node"></div>
+                    <div class="nn-node"></div>
+                    <div class="nn-node"></div>
+                </div>
+                <div class="nn-connections">
+                    <div class="nn-line"></div>
+                    <div class="nn-line"></div>
+                    <div class="nn-line"></div>
+                </div>
+                <div class="nn-layer nn-hidden">
+                    <div class="nn-node"></div>
+                    <div class="nn-node"></div>
+                </div>
+                <div class="nn-connections">
+                    <div class="nn-line"></div>
+                    <div class="nn-line"></div>
+                </div>
+                <div class="nn-layer nn-output">
+                    <div class="nn-node nn-node-output"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Capabilities</span>
+                <h2 class="section-title">Intelligent Water Liberation</h2>
+                <p class="section-desc">Our AI model analyzes multiple hydrological parameters to predict optimal water release</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>XGBoost Model</h3>
+                    <p>Gradient-boosted decision tree model trained on historical dam data for high-accuracy regression predictions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>9 Input Features</h3>
+                    <p>Analyzes flow rate, volume, water level, rainfall, climate, inflow, and station data for comprehensive assessment</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💧</div>
+                    <h3>Liberation Prediction</h3>
+                    <p>Predicts the optimal quantity of water to release in Mm³, enabling precise dam management decisions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔮</div>
+                    <h3>Neural Network Visualization</h3>
+                    <p>Interactive animated visualization showing how data flows through the model to produce predictions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Decision Support</h3>
+                    <p>Categorizes predictions into Low, Moderate, High, and Critical liberation levels with recommendations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Prediction History</h3>
+                    <p>Complete log of all predictions with inputs, outputs, and timestamps for auditing and analysis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Process</span>
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-desc">From raw dam data to intelligent water release decisions</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3>Data Input</h3>
+                    <p>Enter current dam conditions: water levels, flow rates, rainfall, climate index, and station information</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3>AI Processing</h3>
+                    <p>The XGBoost model processes 9 features through gradient-boosted decision trees to compute the prediction</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3>Prediction Output</h3>
+                    <p>The model outputs the recommended water liberation quantity in Mm³ with a decision level and recommendation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Section -->
+    <section class="model-section" id="model">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">AI Model</span>
+                <h2 class="section-title">Model Architecture</h2>
+                <p class="section-desc">Powered by XGBoost Regressor trained on historical water management data</p>
+            </div>
+            <div class="model-grid">
+                <div class="model-card">
+                    <div class="model-label">Algorithm</div>
+                    <div class="model-value">XGBRegressor</div>
+                    <div class="model-desc">Extreme Gradient Boosting</div>
+                </div>
+                <div class="model-card">
+                    <div class="model-label">Model File</div>
+                    <div class="model-value">water_Predector_V2</div>
+                    <div class="model-desc">461 KB serialized with Joblib</div>
+                </div>
+                <div class="model-card">
+                    <div class="model-label">Input Features</div>
+                    <div class="model-value">9 Parameters</div>
+                    <div class="model-desc">Hydrological & climate metrics</div>
+                </div>
+                <div class="model-card">
+                    <div class="model-label">Output</div>
+                    <div class="model-value">1 Prediction</div>
+                    <div class="model-desc">Water liberation quantity (Mm³)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="brand-text">HydroPredict</span>
+                <p>AI-Powered Water Liberation Prediction</p>
+            </div>
+            <div class="footer-info">
+                <p>Internship Project — Water Management Company</p>
+                <p>© 2024 HydroPredict. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animated counters
+        document.addEventListener('DOMContentLoaded', () => {
+            const counters = document.querySelectorAll('.stat-number');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseInt(el.dataset.count);
+                        let current = 0;
+                        const increment = target / 60;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                el.textContent = target;
+                                clearInterval(timer);
+                            } else {
+                                el.textContent = Math.floor(current);
+                            }
+                        }, 25);
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+            counters.forEach(c => observer.observe(c));
+
+            // Flow particles
+            const container = document.getElementById('flowParticles');
+            for (let i = 0; i < 25; i++) {
+                const p = document.createElement('div');
+                p.className = 'flow-particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 6 + 's';
+                p.style.animationDuration = (4 + Math.random() * 5) + 's';
+                container.appendChild(p);
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

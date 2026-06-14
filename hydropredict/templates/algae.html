@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaDrones — Algae Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #F7F5F0;
+            color: #2D2B28;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px 80px;
+        }
+
+        h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1A1816;
+            margin-bottom: 4px;
+        }
+        h1 span { color: #B3845A; }
+
+        .subtitle {
+            font-size: 0.88rem;
+            color: #8A857D;
+            margin-bottom: 36px;
+        }
+
+        /* ── Panel ────────────────────────────────── */
+        .panel {
+            width: 100%;
+            max-width: 580px;
+            background: #FFFFFF;
+            border: 1px solid #E8E4DD;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* ── Drop zone ────────────────────────────── */
+        .drop {
+            padding: 52px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-bottom: 1px solid #E8E4DD;
+        }
+        .drop.over, .drop:hover { background: #FDFCF9; }
+        .drop.has-img { padding: 12px; }
+        .drop input { display: none; }
+
+        .drop-icon {
+            font-size: 32px;
+            margin-bottom: 14px;
+            opacity: 0.55;
+        }
+        .drop p { font-size: 0.9rem; color: #6B665E; }
+        .drop p strong { color: #B3845A; font-weight: 600; }
+        .drop .hint { font-size: 0.75rem; color: #A9A49B; margin-top: 6px; }
+
+        .drop img.preview {
+            max-width: 100%;
+            max-height: 380px;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* ── Buttons ──────────────────────────────── */
+        .actions {
+            padding: 14px 16px;
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid #E8E4DD;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: all 0.15s;
+        }
+
+        .btn-go {
+            background: #1A1816;
+            color: #FDFCF9;
+        }
+        .btn-go:hover { background: #2D2B28; }
+        .btn-go:disabled { opacity: 0.25; cursor: not-allowed; }
+
+        .btn-reset {
+            background: #F0ECE5;
+            color: #6B665E;
+            flex: 0 0 auto;
+            padding: 11px 16px;
+            display: none;
+        }
+        .btn-reset.show { display: flex; }
+        .btn-reset:hover { background: #E8E4DD; color: #2D2B28; }
+
+        .spinner {
+            width: 15px; height: 15px;
+            border: 2px solid rgba(255,255,255,0.25);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin .6s linear infinite;
+            display: none;
+        }
+        .btn-go.loading .spinner { display: block; }
+        .btn-go.loading .label  { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Result ───────────────────────────────── */
+        .result { display: none; }
+        .result.show { display: block; }
+
+        .result-canvas-wrap {
+            position: relative;
+            background: #F0ECE5;
+        }
+        .result-canvas-wrap canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .toggle-label {
+            position: absolute;
+            top: 8px; right: 8px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(6px);
+            border: 1px solid #E8E4DD;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #6B665E;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.15s;
+        }
+        .toggle-label:hover { border-color: #B3845A; color: #B3845A; }
+        .toggle-label.active { border-color: #B3845A; color: #B3845A; }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+        .stat {
+            padding: 18px 12px;
+            text-align: center;
+            border-right: 1px solid #E8E4DD;
+        }
+        .stat:last-child { border-right: none; }
+        .stat .num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: #1A1816;
+            line-height: 1;
+        }
+        .stat .lbl {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #A9A49B;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 36px 14px 60px; }
+            h1 { font-size: 1.15rem; }
+            .drop { padding: 36px 16px; }
+            .stat .num { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌊 Aqua<span>Drones</span></h1>
+    <p class="subtitle">Drop a water image · detect algae</p>
+
+    <div class="panel">
+        <div class="drop" id="drop">
+            <div class="drop-icon">📷</div>
+            <p>Drop your image here or <strong>click to browse</strong></p>
+            <p class="hint">PNG · JPG · WEBP</p>
+            <input type="file" id="fileIn" accept="image/*">
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-go" id="goBtn" disabled>
+                <div class="spinner"></div>
+                <span class="label">Analyze</span>
+            </button>
+            <button class="btn btn-reset" id="resetBtn">✕</button>
+        </div>
+
+        <div class="result" id="result">
+            <div class="result-canvas-wrap">
+                <canvas id="canvas"></canvas>
+                <div class="toggle-label active" id="toggleBtn">Overlay</div>
+            </div>
+            <div class="result-stats">
+                <div class="stat">
+                    <div class="num" id="rPercent">—</div>
+                    <div class="lbl">Algae %</div>
+                </div>
+                <div class="stat">
+                    <div class="num" id="rPixels">—</div>
+                    <div class="lbl">Algae px</div>
+                </div>
+                <div class="stat">
+                    <div class="num" id="rLevel">—</div>
+                    <div class="lbl">Severity</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+(() => {
+    const drop = document.getElementById('drop');
+    const fileIn = document.getElementById('fileIn');
+    const goBtn = document.getElementById('goBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const result = document.getElementById('result');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const toggleBtn = document.getElementById('toggleBtn');
+
+    let img = null, original = null, overlay = null, showOv = true;
+
+    drop.addEventListener('click', () => fileIn.click());
+    drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+    drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); load(e.dataTransfer.files[0]); });
+    fileIn.addEventListener('change', () => { if (fileIn.files[0]) load(fileIn.files[0]); });
+
+    function load(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            const i = new Image();
+            i.onload = () => {
+                img = i;
+                drop.innerHTML = '<input type="file" id="fileIn" accept="image/*" style="display:none">';
+                const p = document.createElement('img');
+                p.src = e.target.result; p.className = 'preview';
+                drop.prepend(p);
+                drop.classList.add('has-img');
+                const ni = drop.querySelector('input');
+                ni.addEventListener('change', () => { if (ni.files[0]) load(ni.files[0]); });
+                goBtn.disabled = false;
+                resetBtn.classList.add('show');
+                result.classList.remove('show');
+            };
+            i.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    resetBtn.addEventListener('click', () => {
+        drop.innerHTML = `
+            <div class="drop-icon">📷</div>
+            <p>Drop your image here or <strong>click to browse</strong></p>
+            <p class="hint">PNG · JPG · WEBP</p>
+            <input type="file" id="fileIn" accept="image/*" style="display:none">`;
+        drop.classList.remove('has-img');
+        const ni = drop.querySelector('input');
+        ni.addEventListener('change', () => { if (ni.files[0]) load(ni.files[0]); });
+        drop.addEventListener('click', () => ni.click());
+        img = null; original = null; overlay = null;
+        goBtn.disabled = true;
+        resetBtn.classList.remove('show');
+        result.classList.remove('show');
+    });
+
+    goBtn.addEventListener('click', () => {
+        if (!img) return;
+        goBtn.classList.add('loading'); goBtn.disabled = true;
+        setTimeout(analyze, 350);
+    });
+
+    function analyze() {
+        const MAX = 1200;
+        let w = img.naturalWidth, h = img.naturalHeight;
+        if (Math.max(w, h) > MAX) { const s = MAX / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+        canvas.width = w; canvas.height = h;
+        ctx.drawImage(img, 0, 0, w, h);
+
+        const id = ctx.getImageData(0, 0, w, h), d = id.data;
+        original = new Uint8ClampedArray(d);
+        overlay  = new Uint8ClampedArray(d);
+        let algae = 0, total = w * h;
+
+        for (let i = 0; i < d.length; i += 4) {
+            const r = d[i], g = d[i+1], b = d[i+2];
+            const [hue, sat, lgt] = rgb2hsl(r, g, b);
+            const deg = hue * 360;
+            const hit = deg >= 55 && deg <= 170 && sat >= 0.12 && lgt >= 0.08 && lgt <= 0.82 && g > r * 0.85 && g > b * 0.85;
+
+            if (hit) {
+                algae++;
+                overlay[i]   = Math.round(r * 0.3);
+                overlay[i+1] = Math.round(g * 0.3 + 190 * 0.7);
+                overlay[i+2] = Math.round(b * 0.3 + 55 * 0.7);
+            } else {
+                const gr = Math.round(r * 0.3 + g * 0.59 + b * 0.11);
+                overlay[i]   = Math.round(r * 0.45 + gr * 0.55);
+                overlay[i+1] = Math.round(g * 0.45 + gr * 0.55);
+                overlay[i+2] = Math.round(b * 0.45 + gr * 0.55);
+            }
+        }
+
+        showOv = true;
+        toggleBtn.classList.add('active');
+        toggleBtn.textContent = 'Overlay';
+        draw();
+        result.classList.add('show');
+
+        const pct = algae / total * 100;
+        document.getElementById('rPercent').textContent = (pct < 1 ? pct.toFixed(2) : pct.toFixed(1)) + '%';
+        document.getElementById('rPixels').textContent = algae.toLocaleString();
+
+        let sev;
+        if (pct < 5) sev = 'Clean';
+        else if (pct < 20) sev = 'Low';
+        else if (pct < 45) sev = 'Medium';
+        else if (pct < 70) sev = 'High';
+        else sev = 'Critical';
+        document.getElementById('rLevel').textContent = sev;
+
+        goBtn.classList.remove('loading'); goBtn.disabled = false;
+    }
+
+    function draw() {
+        const id = ctx.createImageData(canvas.width, canvas.height);
+        id.data.set(showOv ? overlay : original);
+        ctx.putImageData(id, 0, 0);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+        showOv = !showOv;
+        toggleBtn.classList.toggle('active', showOv);
+        toggleBtn.textContent = showOv ? 'Overlay' : 'Original';
+        draw();
+    });
+
+    function rgb2hsl(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        let h, s, l = (mx + mn) / 2;
+        if (mx === mn) h = s = 0;
+        else {
+            const d = mx - mn;
+            s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+            if (mx === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+            else if (mx === g) h = ((b - r) / d + 2) / 6;
+            else h = ((r - g) / d + 4) / 6;
+        }
+        return [h, s, l];
+    }
+})();
+</script>
+</body>
+</html>

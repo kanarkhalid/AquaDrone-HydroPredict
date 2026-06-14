@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HydroPredict — AI Model & Dam Simulation">
+    <title>HydroPredict - AI Model & Dam Simulation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #e0f2fe;
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .sim-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 28px;
+            margin-bottom: 0;
+        }
+
+        .sim-row canvas {
+            display: block;
+            flex: 1 1 0;
+            min-width: 0;
+            height: 380px;
+        }
+
+        .info-panel {
+            flex: 0 0 280px;
+            padding-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .pred-heading {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #64748b;
+        }
+
+        .pred-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3.6rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1;
+        }
+
+        .pred-reco {
+            font-size: 0.92rem;
+            color: #475569;
+        }
+
+        .pred-reco strong {
+            color: #0f172a;
+        }
+
+        .dam-info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .dam-info-label {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .dam-info-value {
+            font-size: 0.88rem;
+            color: #64748b;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .sim-row {
+                flex-direction: column;
+            }
+
+            .info-panel {
+                flex: none;
+                padding-top: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <div class="sim-row">
+            <canvas id="predictionCanvas" width="1200" height="380"></canvas>
+            <div class="info-panel">
+                <div class="pred-heading">PREDICTION D'EAU À LIBÉRER (ML)</div>
+                <div class="pred-number" id="predValueDisplay">—</div>
+                <div class="pred-reco">
+                    <strong>Recommandation :</strong> <span id="predRecoText">En attente de prédiction...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sim-row">
+            <canvas id="damCanvas" width="1200" height="380"></canvas>
+            <div class="info-panel">
+                <div class="dam-info-item">
+                    <span class="dam-info-label">Niveau du réservoir :</span>
+                    <span class="dam-info-value" id="damReservoirLevel">82%</span>
+                </div>
+                <div class="dam-info-item">
+                    <span class="dam-info-label">Taux de libération :</span>
+                    <span class="dam-info-value" id="damLiberationRate">En attente de commande</span>
+                </div>
+                <div class="dam-info-item">
+                    <span class="dam-info-label">Vannes opérationnelles :</span>
+                    <span class="dam-info-value" id="damGatesStatus">4/4</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <form id="predictionForm" class="hidden">
+        {% for feat in features %}
+        {% if feat.key == 'Station_Code' %}
+        <select id="input_{{ loop.index0 }}" name="{{ feat.key }}">
+            {% for station in stations %}
+            <option value="{{ station.code }}" {% if station.code==feat.default %}selected{% endif %}>{{ station.code }}
+            </option>
+            {% endfor %}
+        </select>
+        {% elif feat.key == 'Climat' %}
+        <select id="input_{{ loop.index0 }}" name="{{ feat.key }}">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+        {% else %}
+        <input type="number" id="input_{{ loop.index0 }}" name="{{ feat.key }}" value="{{ feat.default }}"
+            min="{{ feat.min }}" max="{{ feat.max }}" step="0.1">
+        {% endif %}
+        {% endfor %}
+    </form>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=8"></script>
+</body>
+
+</html>

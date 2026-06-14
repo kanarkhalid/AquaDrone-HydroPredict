@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AquaDrone - AI-Powered Algae Detection System for Water Surface Monitoring using Drone Fleets">
+    <title>AquaDrone — AI Algae Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="landing-page">
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" stroke="url(#grad1)" stroke-width="2.5"/>
+                        <path d="M10 18 Q16 10 22 18" stroke="url(#grad1)" stroke-width="2" fill="none"/>
+                        <path d="M8 20 Q16 14 24 20" stroke="url(#grad1)" stroke-width="1.5" fill="none" opacity="0.6"/>
+                        <circle cx="16" cy="12" r="2.5" fill="url(#grad1)"/>
+                        <defs>
+                            <linearGradient id="grad1" x1="0" y1="0" x2="32" y2="32">
+                                <stop offset="0%" stop-color="#00d4aa"/>
+                                <stop offset="100%" stop-color="#0099ff"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="brand-text">AquaDrone</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#technology" class="nav-link">Technology</a>
+                <a href="#locations" class="nav-link">Coverage</a>
+                <a href="/login" class="nav-btn">Admin Panel</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                AI-Powered Water Monitoring
+            </div>
+            <h1 class="hero-title">
+                Detect Algae on<br>
+                <span class="gradient-text">Water Surfaces</span><br>
+                with Drone Fleets
+            </h1>
+            <p class="hero-subtitle">
+                Advanced YOLO-based computer vision deployed on autonomous drones 
+                to monitor, detect, and map algae contamination across Moroccan dam reservoirs in real-time.
+            </p>
+            <div class="hero-actions">
+                <a href="/login" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" y1="12" x2="3" y2="12"/>
+                    </svg>
+                    Access Dashboard
+                </a>
+                <a href="#features" class="btn btn-ghost">
+                    Learn More
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="5">0</span>
+                    <span class="stat-label">Active Drones</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="6">0</span>
+                    <span class="stat-label">Dam Locations</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="98">0</span>
+                    <span class="stat-label">% Accuracy</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="24">0</span>
+                    <span class="stat-label">/7 Monitoring</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="drone-illustration">
+                <div class="drone-body">
+                    <div class="drone-ring drone-ring-1"></div>
+                    <div class="drone-ring drone-ring-2"></div>
+                    <div class="drone-ring drone-ring-3"></div>
+                    <div class="drone-core">
+                        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                            <circle cx="40" cy="40" r="30" stroke="url(#droneGrad)" stroke-width="2" fill="rgba(0,212,170,0.1)"/>
+                            <path d="M25 42 Q40 28 55 42" stroke="#00d4aa" stroke-width="2.5" fill="none"/>
+                            <path d="M20 46 Q40 34 60 46" stroke="#00d4aa" stroke-width="1.5" fill="none" opacity="0.5"/>
+                            <circle cx="40" cy="34" r="4" fill="#00d4aa"/>
+                            <line x1="40" y1="38" x2="40" y2="52" stroke="#00d4aa" stroke-width="1.5" opacity="0.4"/>
+                            <defs>
+                                <linearGradient id="droneGrad" x1="10" y1="10" x2="70" y2="70">
+                                    <stop offset="0%" stop-color="#00d4aa"/>
+                                    <stop offset="100%" stop-color="#0099ff"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <div class="scan-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Capabilities</span>
+                <h2 class="section-title">Intelligent Water Monitoring</h2>
+                <p class="section-desc">Our AI-powered drone fleet provides comprehensive algae detection and water quality assessment</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                        </svg>
+                    </div>
+                    <h3>Real-Time Detection</h3>
+                    <p>YOLO v2.0 deep learning model processes live drone camera feeds to identify algae colonies with 98% accuracy</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                    </div>
+                    <h3>Fleet Management</h3>
+                    <p>Monitor and control a fleet of autonomous drones with real-time telemetry, battery tracking, and mission control</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3>Coverage Mapping</h3>
+                    <p>Track drone positions across 6 major Moroccan dam reservoirs with GPS-based area coverage analytics</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                    </div>
+                    <h3>Detection Reports</h3>
+                    <p>Automated reports with detection counts, confidence scores, and contamination severity assessments</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="3" y1="9" x2="21" y2="9"/>
+                            <line x1="9" y1="21" x2="9" y2="9"/>
+                        </svg>
+                    </div>
+                    <h3>Admin Dashboard</h3>
+                    <p>Comprehensive control panel with real-time stats, drone management, detection visualization, and mission controls</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3>Secure Access</h3>
+                    <p>Protected admin interface with session-based authentication for authorized personnel only</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="technology" id="technology">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Technology</span>
+                <h2 class="section-title">Built with Advanced AI</h2>
+                <p class="section-desc">Powered by state-of-the-art deep learning and computer vision technology</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-label">Detection Model</div>
+                    <div class="tech-value">YOLO v2.0</div>
+                    <div class="tech-desc">Custom-trained on algae water surface data</div>
+                    <div class="tech-bar"><div class="tech-fill" style="width:98%"></div></div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-label">Model File</div>
+                    <div class="tech-value">algea_v2.0.pt</div>
+                    <div class="tech-desc">206 MB trained weights</div>
+                    <div class="tech-bar"><div class="tech-fill" style="width:100%"></div></div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-label">Backend</div>
+                    <div class="tech-value">Flask + Python</div>
+                    <div class="tech-desc">RESTful API with real-time telemetry</div>
+                    <div class="tech-bar"><div class="tech-fill" style="width:90%"></div></div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-label">Inference</div>
+                    <div class="tech-value">Real-Time</div>
+                    <div class="tech-desc">On-drone processing with base station relay</div>
+                    <div class="tech-bar"><div class="tech-fill" style="width:95%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section class="locations" id="locations">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Coverage</span>
+                <h2 class="section-title">Monitoring 6 Major Dams</h2>
+                <p class="section-desc">Autonomous drone coverage across Morocco's key water reservoirs</p>
+            </div>
+            <div class="locations-grid">
+                <div class="location-card">
+                    <div class="location-icon">🏔️</div>
+                    <h3>Al Wahda Dam</h3>
+                    <span class="location-region">Ouezzane</span>
+                    <span class="location-area">38.0 km²</span>
+                </div>
+                <div class="location-card">
+                    <div class="location-icon">🌊</div>
+                    <h3>Bin El Ouidane Dam</h3>
+                    <span class="location-region">Beni Mellal</span>
+                    <span class="location-area">37.5 km²</span>
+                </div>
+                <div class="location-card">
+                    <div class="location-icon">💧</div>
+                    <h3>S.M. Ben Abdellah Dam</h3>
+                    <span class="location-region">Rabat</span>
+                    <span class="location-area">20.0 km²</span>
+                </div>
+                <div class="location-card">
+                    <div class="location-icon">🌿</div>
+                    <h3>Al Massira Dam</h3>
+                    <span class="location-region">Settat</span>
+                    <span class="location-area">14.0 km²</span>
+                </div>
+                <div class="location-card">
+                    <div class="location-icon">🏜️</div>
+                    <h3>Hassan Addakhil Dam</h3>
+                    <span class="location-region">Errachidia</span>
+                    <span class="location-area">7.0 km²</span>
+                </div>
+                <div class="location-card">
+                    <div class="location-icon">⛰️</div>
+                    <h3>Idriss I Dam</h3>
+                    <span class="location-region">Fez</span>
+                    <span class="location-area">23.0 km²</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="brand-text">AquaDrone</span>
+                <p>AI-Powered Algae Detection for Water Management</p>
+            </div>
+            <div class="footer-info">
+                <p>Internship Project — Water Management Company</p>
+                <p>© 2024 AquaDrone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animated counters
+        document.addEventListener('DOMContentLoaded', () => {
+            const counters = document.querySelectorAll('.stat-number');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseInt(el.dataset.count);
+                        let current = 0;
+                        const increment = target / 60;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                el.textContent = target;
+                                clearInterval(timer);
+                            } else {
+                                el.textContent = Math.floor(current);
+                            }
+                        }, 25);
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+            counters.forEach(c => observer.observe(c));
+
+            // Particles
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 5 + 's';
+                p.style.animationDuration = (3 + Math.random() * 4) + 's';
+                container.appendChild(p);
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaDrone — Algae Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #F7F5F0;
+            color: #2D2B28;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px 80px;
+        }
+
+        h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1A1816;
+            margin-bottom: 4px;
+        }
+        h1 span { color: #B3845A; }
+
+        .subtitle {
+            font-size: 0.88rem;
+            color: #8A857D;
+            margin-bottom: 36px;
+        }
+
+        .panel {
+            width: 100%;
+            max-width: 580px;
+            background: #FFFFFF;
+            border: 1px solid #E8E4DD;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* ── Drop zone ────────────────────────────── */
+        .drop {
+            padding: 52px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-bottom: 1px solid #E8E4DD;
+        }
+        .drop.over, .drop:hover { background: #FDFCF9; }
+        .drop.has-img { padding: 12px; }
+        .drop input { display: none; }
+
+        .drop-icon { font-size: 32px; margin-bottom: 14px; opacity: 0.55; }
+        .drop p { font-size: 0.9rem; color: #6B665E; }
+        .drop p strong { color: #B3845A; font-weight: 600; }
+        .drop .hint { font-size: 0.75rem; color: #A9A49B; margin-top: 6px; }
+
+        .drop img.preview {
+            max-width: 100%;
+            max-height: 380px;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* ── Buttons ──────────────────────────────── */
+        .actions {
+            padding: 14px 16px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            flex: 1; padding: 11px;
+            border: none; border-radius: 8px;
+            font-family: inherit; font-size: 0.86rem; font-weight: 600;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 7px;
+            transition: all 0.15s;
+        }
+        .btn-go { background: #1A1816; color: #FDFCF9; }
+        .btn-go:hover { background: #2D2B28; }
+        .btn-go:disabled { opacity: 0.25; cursor: not-allowed; }
+
+        .btn-reset {
+            background: #F0ECE5; color: #6B665E;
+            flex: 0 0 auto; padding: 11px 16px;
+            display: none;
+        }
+        .btn-reset.show { display: flex; }
+        .btn-reset:hover { background: #E8E4DD; color: #2D2B28; }
+
+        .spinner {
+            width: 15px; height: 15px;
+            border: 2px solid rgba(255,255,255,0.25);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin .6s linear infinite;
+            display: none;
+        }
+        .btn-go.loading .spinner { display: block; }
+        .btn-go.loading .label  { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Result ───────────────────────────────── */
+        .result { display: none; border-top: 1px solid #E8E4DD; }
+        .result.show { display: block; }
+
+        .result-img-wrap {
+            background: #F0ECE5;
+            padding: 8px;
+        }
+        .result-img-wrap img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+        .stat {
+            padding: 18px 12px;
+            text-align: center;
+            border-right: 1px solid #E8E4DD;
+        }
+        .stat:last-child { border-right: none; }
+        .stat .num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.35rem; font-weight: 500;
+            color: #1A1816; line-height: 1;
+        }
+        .stat .lbl {
+            font-size: 0.68rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.8px;
+            color: #A9A49B; margin-top: 5px;
+        }
+
+        /* ── Back link ────────────────────────────── */
+        .back-link {
+            margin-top: 24px;
+            font-size: 0.82rem; color: #8A857D;
+            text-decoration: none;
+            display: flex; align-items: center; gap: 5px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: #B3845A; }
+
+        @media (max-width: 480px) {
+            body { padding: 36px 14px 60px; }
+            h1 { font-size: 1.15rem; }
+            .drop { padding: 36px 16px; }
+            .stat .num { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌊 Aqua<span>Drone</span></h1>
+    <p class="subtitle">Drop a water image · detect algae</p>
+
+    <div class="panel">
+        <div class="drop" id="drop">
+            <div class="drop-icon">📷</div>
+            <p>Drop your image here or <strong>click to browse</strong></p>
+            <p class="hint">PNG · JPG · WEBP</p>
+            <input type="file" id="fileIn" accept="image/*">
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-go" id="goBtn" disabled>
+                <div class="spinner"></div>
+                <span class="label">Analyze</span>
+            </button>
+            <button class="btn btn-reset" id="resetBtn">✕</button>
+        </div>
+
+        <div class="result" id="result">
+            <div class="result-img-wrap">
+                <img id="resultImg" src="" alt="Detection result">
+            </div>
+            <div class="result-stats">
+                <div class="stat">
+                    <div class="num" id="rCount">—</div>
+                    <div class="lbl">Detections</div>
+                </div>
+                <div class="stat">
+                    <div class="num" id="rConf">—</div>
+                    <div class="lbl">Avg Confidence</div>
+                </div>
+                <div class="stat">
+                    <div class="num" id="rStatus">—</div>
+                    <div class="lbl">Status</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="/" class="back-link">← Back to home</a>
+
+<script>
+(() => {
+    const drop     = document.getElementById('drop');
+    const fileIn   = document.getElementById('fileIn');
+    const goBtn    = document.getElementById('goBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const result   = document.getElementById('result');
+
+    let selectedFile = null;
+
+    // ── Drop / click ──
+    drop.addEventListener('click', () => fileIn.click());
+    drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+    drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); load(e.dataTransfer.files[0]); });
+    fileIn.addEventListener('change', () => { if (fileIn.files[0]) load(fileIn.files[0]); });
+
+    function load(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        selectedFile = file;
+        const reader = new FileReader();
+        reader.onload = e => {
+            drop.innerHTML = '<input type="file" id="fileIn" accept="image/*" style="display:none">';
+            const p = document.createElement('img');
+            p.src = e.target.result; p.className = 'preview';
+            drop.prepend(p);
+            drop.classList.add('has-img');
+            const ni = drop.querySelector('input');
+            ni.addEventListener('change', () => { if (ni.files[0]) load(ni.files[0]); });
+            goBtn.disabled = false;
+            resetBtn.classList.add('show');
+            result.classList.remove('show');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // ── Reset ──
+    resetBtn.addEventListener('click', () => {
+        drop.innerHTML = `
+            <div class="drop-icon">📷</div>
+            <p>Drop your image here or <strong>click to browse</strong></p>
+            <p class="hint">PNG · JPG · WEBP</p>
+            <input type="file" id="fileIn" accept="image/*" style="display:none">`;
+        drop.classList.remove('has-img');
+        const ni = drop.querySelector('input');
+        ni.addEventListener('change', () => { if (ni.files[0]) load(ni.files[0]); });
+        drop.addEventListener('click', () => ni.click());
+        selectedFile = null;
+        goBtn.disabled = true;
+        resetBtn.classList.remove('show');
+        result.classList.remove('show');
+    });
+
+    // ── Analyze — send to backend ──
+    goBtn.addEventListener('click', async () => {
+        if (!selectedFile) return;
+        goBtn.classList.add('loading'); goBtn.disabled = true;
+
+        try {
+            const formData = new FormData();
+            formData.append('image', selectedFile);
+
+            const resp = await fetch('/api/algae-detect', { method: 'POST', body: formData });
+            const data = await resp.json();
+
+            if (data.error) {
+                alert('Error: ' + data.error);
+            } else {
+                // Show result image
+                const resultImg = document.getElementById('resultImg');
+                if (data.image) {
+                    resultImg.src = data.image;
+                } else {
+                    // No annotated image returned, keep original
+                    resultImg.src = drop.querySelector('img.preview')?.src || '';
+                }
+
+                document.getElementById('rCount').textContent = data.num_detections;
+                document.getElementById('rConf').textContent = data.avg_confidence ? (data.avg_confidence * 100).toFixed(0) + '%' : '—';
+
+                let status;
+                if (data.num_detections === 0) status = 'Clean';
+                else if (data.num_detections <= 3) status = 'Low';
+                else if (data.num_detections <= 8) status = 'Medium';
+                else status = 'High';
+                document.getElementById('rStatus').textContent = status;
+
+                result.classList.add('show');
+            }
+        } catch (err) {
+            alert('Could not reach the server.');
+        }
+
+        goBtn.classList.remove('loading'); goBtn.disabled = false;
+    });
+})();
+</script>
+</body>
+</html>

@@ -22,6 +22,15 @@
 
 ---
 
+> [!IMPORTANT]
+> **📢 Disclaimer — Simulation & Demo Project**
+>
+> This repository contains a **simulation and demonstration** of the AquaDrone & HydroPredict systems, developed as part of an internship project. The drone fleet, telemetry data, and dam management interfaces shown here are **simulated environments** designed to showcase the AI models and web-based dashboards.
+>
+> The **real-world deployment and operational use** of these models and systems — including actual drone-based algae monitoring and water liberation prediction on Moroccan dam reservoirs — will be carried out by **[ABHOER](https://abhoer.ma)**.
+
+---
+
 ## 📸 Screenshots
 
 <table>
